@@ -34,6 +34,13 @@ CREATE INDEX IF NOT EXISTS idx_pages_design ON pages(design_id);
 
 CREATE INDEX IF NOT EXISTS idx_templates_category ON templates(category);
 
+CREATE TABLE IF NOT EXISTS uploads (
+  filename TEXT PRIMARY KEY,
+  data TEXT NOT NULL,
+  content_type TEXT NOT NULL,
+  created_at TEXT DEFAULT (datetime('now'))
+);
+
 -- Seed templates if table is empty
 INSERT OR IGNORE INTO templates (id, name, category, canvas_json, width, height, sort_order) VALUES
 ('quote-card', 'Quote Card', 'linkedin', '{"version":"6.0.0","objects":[{"type":"rect","left":0,"top":0,"width":1080,"height":1080,"fill":"#1a1a2e"},{"type":"textbox","left":80,"top":300,"width":920,"text":"Your inspiring quote goes here","fontSize":48,"fontFamily":"Playfair Display","fontWeight":"700","fill":"#ffffff","textAlign":"center"},{"type":"textbox","left":80,"top":900,"width":920,"text":"— Author Name","fontSize":24,"fontFamily":"Inter","fontWeight":"500","fill":"#a0a0b0","textAlign":"center"}]}', 1080, 1080, 1),

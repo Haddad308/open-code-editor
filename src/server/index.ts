@@ -368,14 +368,14 @@ app.post("/api/uploads", async (c) => {
   const filename = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
   const data = await file.arrayBuffer();
   const mime = ext === "jpg" || ext === "jpeg" ? "image/jpeg" : ext === "webp" ? "image/webp" : ext === "gif" ? "image/gif" : ext === "svg" ? "image/svg+xml" : "image/png";
-  const url = await putUpload(filename, data, mime);
+  const url = await putUpload(c.env.DB, filename, data, mime);
 
   return c.json({ url }, 200);
 });
 
 app.get("/api/uploads/:filename", async (c) => {
   const { filename } = c.req.param();
-  const result = await getUpload(filename);
+  const result = await getUpload(c.env.DB, filename);
   if (!result) return c.json({ error: "Not found" }, 404);
 
   return new Response(result.data, {
